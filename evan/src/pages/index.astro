@@ -1,0 +1,15 @@
+---
+console.log("Astro frontmatter (server-side)");
+---
+
+<html>
+  <body style="margin:0; overflow:hidden;">
+    <canvas id="three-canvas" style="width:100vw; height:100vh;"></canvas>
+
+    <!-- Important: load the JS as a client-side module -->
+    <script type="module">
+      import { startThree } from "/src/scripts/threeScene.js";
+      startThree();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VideoCarousel from '../../components/VideoCarousel.astro';
+import VideoDetails from '../../components/VideoDetails.astro';
+---
+
+<BaseLayout title="Videography">
+  <div class="carousel-hero-container">
+    <div class="hero">
+      VIDEOGRAPHY
+    </div>
+    <div class="subtitle">
+      Scroll to explore my projects
+    </div>
+  </div>
+  <!-- Carousel -->
+  <VideoCarousel />
+
+  <!-- Project details -->
+  <VideoDetails />
+</BaseLayout>

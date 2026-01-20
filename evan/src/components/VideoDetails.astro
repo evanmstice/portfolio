@@ -1,0 +1,58 @@
+---
+import { projects } from '../assets/videoProjs';
+import '../styles/layout.css';
+---
+
+<div id="video-details-container">
+  {projects.map(function(project, index) {
+    return (
+      <div class="video-details" data-id={project.id}>
+        <div class="project-title">{project.title}</div>
+        <div class="project-tags">
+          {project.tags.map(function(tag, index) {
+            return (
+              <>
+                <span class="tag">{tag}</span>
+                {index < project.tags.length - 1 && <span class="separator"> / </span>}
+              </>
+            );
+          })}
+        </div>
+        <div class="project-description">{project.description}</div>
+      </div>
+    );
+  })}
+</div>
+
+<script>
+  function setupDetails() {
+    const container = document.getElementById('video-details-container');
+    const details = document.querySelectorAll('#video-details-container .video-details') as NodeListOf<HTMLElement>;
+    if (!container || details.length === 0) return;
+
+    const handleUpdate = (e: any) => {
+      const index = e.detail.index;
+      details.forEach((el, i) => {
+        if (i === index) {
+          // Using classList is safer, but .style works now because of your type cast
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+    };
+
+    window.addEventListener('carousel:update', handleUpdate);
+    
+    // Initial state
+    handleUpdate({ detail: { index: 0 } });
+
+    // CLEANUP: Stop listening when navigating away to prevent errors
+    document.addEventListener('astro:before-preparation', () => {
+      window.removeEventListener('carousel:update', handleUpdate);
+    }, { once: true });
+  }
+
+  setupDetails();
+  document.addEventListener('astro:page-load', setupDetails);
+</script>

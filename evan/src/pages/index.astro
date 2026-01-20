@@ -1,15 +1,12 @@
 ---
-console.log("Astro frontmatter (server-side)");
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html>
-  <body style="margin:0; overflow:hidden;">
-    <canvas id="three-canvas" style="width:100vw; height:100vh;"></canvas>
-
-    <!-- Important: load the JS as a client-side module -->
-    <script type="module">
-      import { startThree } from "/src/scripts/threeScene.js";
-      startThree();
-    </script>
-  </body>
-</html>
+<BaseLayout>
+  <div class="hero">
+    EVAN STICE
+  </div>
+  <div class="subtitle">
+    Creative Developer &amp; Visual Artist
+  </div>
+</BaseLayout>

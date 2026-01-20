@@ -1,0 +1,32 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from "../components/Header.astro";
+import '../styles/layout.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <ClientRouter />
+  </head>
+  <body>
+    <div id="three-canvas-container" transition:persist>
+        <canvas id="three-canvas"></canvas>
+    </div>
+
+    <div id="content-wrapper">
+        <Header />
+        <slot /> </div>
+
+    <script>
+      import { initGlobalScene } from '../three/sceneManager';
+      
+      const canvas = document.getElementById('three-canvas') as HTMLCanvasElement;
+      
+      // Initialize only once
+      if (canvas && !(window as any).sceneInitialized) {
+        initGlobalScene(canvas);
+        (window as any).sceneInitialized = true;
+      }
+    </script>
+  </body>
+</html>

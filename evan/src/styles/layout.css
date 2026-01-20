@@ -1,0 +1,105 @@
+/* src/styles/layout.css */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  /* Prevents vertical and horizontal scrolling of the actual page */
+  overflow: hidden; 
+  /* Prevents "bounce" effects on mobile */
+  overscroll-behavior: none; 
+  font-family: 'Arial', sans-serif;
+}
+
+#three-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Keep it behind your buttons/text */
+  pointer-events: none; /* Let clicks pass through to buttons by default */
+}
+
+#three-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  background-color: black;
+}
+
+/* Ensure the content sits on top and doesn't hide the canvas */
+#content-wrapper {
+  position: relative;
+  padding-top: 5rem;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 10;
+  background: transparent; /* Crucial: lets the 3D scene show through */
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  margin-top: 1rem;
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+  font-size: 5rem;
+}
+
+.subtitle {
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  font-size: 1rem;
+  color: #cccccc;
+}
+
+.carousel-hero-container {
+  transition: transform 0.1s ease-out;
+  pointer-events: none;
+  opacity: calc(1 - var(--scroll) * 1.5);
+  transform: translateY(calc(var(--scroll) * -300px)) scale(calc(1 - var(--scroll) * 0.5));
+}
+
+.video-details-container {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.video-details {
+  position: fixed; 
+  bottom: 2rem; 
+  left: 2rem; 
+
+  width: 300px; 
+  max-width: 30vw;
+  display: flex;
+  flex-direction: column;
+
+  opacity: 0;
+  font-family: 'Arial', sans-serif;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+  color: white;
+}
+
+.video-details.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-title {
+  font-size: 1rem;
+  font-weight: bold;
+}
+.project-description {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+.project-tags {
+  font-size: 0.75rem;
+  font-style: italic;
+}

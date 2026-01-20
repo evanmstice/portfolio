@@ -1,0 +1,51 @@
+---
+/* VideoCarousel.astro */
+---
+<div id="carousel-container" style="width:100%; height:60vh; position: relative; z-index: 5;">
+  </div>
+
+<script>
+  import { projects } from '../assets/videoProjs';
+  import { mountCarousel } from '../three/carousel'; // Renamed to mount
+
+  let cleanup: (() => void) | null = null;
+
+  function setupCarousel() {
+    // 1. Get the global scene data initialized in sceneManager.ts
+    const sceneData = (window as any).globalSceneData;
+    
+    if (sceneData && sceneData.scene) {
+      // 2. If a carousel already exists (from a previous visit), clean it up
+      if (cleanup) cleanup();
+
+      // 3. Mount the helix to the global scene
+      const { update, destroy } = mountCarousel(sceneData.scene, projects);
+      
+      // 4. Provide the update function to the global animate loop
+      (window as any).updateCarousel = update;
+
+      // 5. Store the cleanup function
+      cleanup = () => {
+        destroy();
+        (window as any).updateCarousel = null;
+      };
+    }
+  }
+
+  // Handle URL updates
+  window.addEventListener('carousel:update', (e: any) => {
+    const project = projects[e.detail.index];
+    if (project) {
+      const newUrl = `${window.location.pathname}?v=${project.id}`;
+      window.history.replaceState(null, '', newUrl);
+    }
+  });
+
+  // Lifecycle: Setup on load/navigation
+  document.addEventListener('astro:page-load', setupCarousel);
+
+  // Lifecycle: Cleanup before navigating away
+  document.addEventListener('astro:before-preparation', () => {
+    if (cleanup) cleanup();
+  });
+</script>
